@@ -160,8 +160,6 @@ The following table show ChatGPT-specific `results[].content` fields:
 
 \* – conditional, returned only when content is in the LLM's response.
 
-[![Oxylabs promo code](https://github.com/oxylabs/chatgpt-scraper/blob/main/Github%20repositories%20banner%20v1%402x.png)](https://oxylabs.io/web-api-early-access?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877)
-
 ## Practical use cases
 
 This ChatGPT scraper API opens a wide range of opportunities for developers and data-focused teams.
