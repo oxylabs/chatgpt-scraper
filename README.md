@@ -1,6 +1,6 @@
 # ChatGPT Scraper
 
-[![Oxylabs promo code](https://github.com/oxylabs/chatgpt-scraper/blob/main/6-ChatGPT-Scraper.png)](https://oxylabs.io/products/scraper-api/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877)
+[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/chatgpt-scraper/refs/heads/main/6-ChatGPT-Scraper.png)](https://oxylabs.io/products/scraper-api/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
