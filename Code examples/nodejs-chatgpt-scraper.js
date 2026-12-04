@@ -1,42 +1,39 @@
-const https = require("https");
-
-const username = "USERNAME";
-const password = "PASSWORD";
-const body = {
-    source: "chatgpt",
-    prompt: "best supplements for better sleep",
-    parse: true,
-    geo_location: "United States",
-    callback_url: "https://your-server.com/oxylabs-callback"
+// Requires Node.js 18 or later (built-in fetch).
+const API = "https://webapi.oxylabs.io";
+const headers = {
+    Authorization: `Bearer ${process.env.OXYLABS_WEB_API_KEY}`,
+    "Content-Type": "application/json",
 };
 
-const options = {
-    hostname: "data.oxylabs.io",
-    path: "/v1/queries",
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json",
-        Authorization:
-            "Basic " + Buffer.from(`${username}:${password}`).toString("base64"),
-    },
+const payload = {
+    query: "best supplements for better sleep",
+    search: true,
+    location: "US",
+    output: ["json"],
 };
 
-const request = https.request(options, (response) => {
-    let data = "";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    response.on("data", (chunk) => {
-        data += chunk;
+async function main() {
+    // Submit the job.
+    const job = await fetch(`${API}/v1/async/scrape/chatgpt`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload),
     });
+    if (!job.ok) throw new Error(`Submit failed: ${job.status}`);
+    const jobId = (await job.json()).metadata.request_id;
 
-    response.on("end", () => {
-        const responseData = JSON.parse(data);
-        console.log(JSON.stringify(responseData, null, 2));
-    });
-});
+    // Poll until the job is no longer pending.
+    let result;
+    do {
+        await sleep(10000);
+        const response = await fetch(`${API}/v1/async/scrape/${jobId}`, { headers });
+        result = await response.json();
+    } while (result.state === "pending");
 
-request.on("error", (error) => {
-    console.error("Error:", error);
-});
+    // Print the ChatGPT answer as Markdown.
+    console.log(result.results[0].json.markdown_text);
+}
 
-request.write(JSON.stringify(body));
-request.end();
+main().catch((error) => console.error("Error:", error));

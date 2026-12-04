@@ -1,7 +1,6 @@
 {
-        "source": "chatgpt",
-        "prompt": "best supplements for better sleep",
-        "parse": true,
-        "geo_location": "United States",
-        "callback_url": "https://your-server.com/oxylabs-callback"
+  "query": "best supplements for better sleep",
+  "search": true,
+  "location": "US",
+  "output": ["json"]
 }
