@@ -1,11 +1,15 @@
-POST https://data.oxylabs.io/v1/queries
+### 1. Submit the job. The response contains the job ID in metadata.request_id.
+POST https://webapi.oxylabs.io/v1/async/scrape/chatgpt
 Content-Type: application/json
-Authorization: Basic USERNAME:PASSWORD
+Authorization: Bearer YOUR_API_KEY
 
 {
-  "source": "chatgpt",
-  "prompt": "best supplements for better sleep",
-  "parse": true,
-  "geo_location": "United States",
-  "callback_url": "https://your-server.com/oxylabs-callback"
+  "query": "best supplements for better sleep",
+  "search": true,
+  "location": "US",
+  "output": ["json"]
 }
+
+### 2. Collect the result. Repeat until "state" is no longer "pending".
+GET https://webapi.oxylabs.io/v1/async/scrape/REQUEST_ID
+Authorization: Bearer YOUR_API_KEY

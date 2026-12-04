@@ -1,43 +1,46 @@
 using System;
-using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace OxyApi
 {
     class Program
     {
+        const string Api = "https://webapi.oxylabs.io";
+
         static async Task Main()
         {
-            const string Username = "USERNAME";
-            const string Password = "PASSWORD";
+            var client = new HttpClient();
+            client.DefaultRequestHeaders.Add(
+                "Authorization", "Bearer " + Environment.GetEnvironmentVariable("OXYLABS_WEB_API_KEY"));
 
             var parameters = new
             {
-                source = "chatgpt",
-                prompt = "best supplements for better sleep",
-                parse = true,
-                geo_location = "United States",
-                callback_url = "https://your-server.com/oxylabs-callback"
+                query = "best supplements for better sleep",
+                search = true,
+                location = "US",
+                output = new[] { "json" }
             };
 
-            var client = new HttpClient();
+            // Submit the job.
+            var submit = await client.PostAsJsonAsync($"{Api}/v1/async/scrape/chatgpt", parameters);
+            submit.EnsureSuccessStatusCode();
+            using var job = JsonDocument.Parse(await submit.Content.ReadAsStringAsync());
+            var jobId = job.RootElement.GetProperty("metadata").GetProperty("request_id").GetString();
 
-            Uri baseUri = new Uri("https://data.oxylabs.io");
-            client.BaseAddress = baseUri;
+            // Poll until the job is no longer pending.
+            JsonDocument result;
+            do
+            {
+                await Task.Delay(10_000);
+                result = JsonDocument.Parse(await client.GetStringAsync($"{Api}/v1/async/scrape/{jobId}"));
+            } while (result.RootElement.GetProperty("state").GetString() == "pending");
 
-            var requestMessage = new HttpRequestMessage(HttpMethod.Post, "/v1/queries");
-            requestMessage.Content = JsonContent.Create(parameters);
-
-            var authenticationString = $"{Username}:{Password}";
-            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.UTF8.GetBytes(authenticationString));
-            requestMessage.Headers.Add("Authorization", "Basic " + base64EncodedAuthenticationString);
-
-            var response = await client.SendAsync(requestMessage);
-            var contents = await response.Content.ReadAsStringAsync();
-
-            Console.WriteLine(contents);
+            // Print the ChatGPT answer as Markdown.
+            var answer = result.RootElement.GetProperty("results")[0].GetProperty("json");
+            Console.WriteLine(answer.GetProperty("markdown_text").GetString());
         }
     }
 }

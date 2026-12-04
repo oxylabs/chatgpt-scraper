@@ -1,30 +1,44 @@
 <?php
 
-$params = array(
-    'source' => 'chatgpt',
-    'prompt' => 'best supplements for better sleep',
-    'parse' => true,
-    'geo_location' => "United States",
-    'callback_url' => "https://your-server.com/oxylabs-callback"
+$api = "https://webapi.oxylabs.io";
+$headers = array(
+    "Authorization: Bearer " . getenv("OXYLABS_WEB_API_KEY"),
+    "Content-Type: application/json",
 );
 
-$ch = curl_init();
+$params = array(
+    "query" => "best supplements for better sleep",
+    "search" => true,
+    "location" => "US",
+    "output" => array("json"),
+);
 
-curl_setopt($ch, CURLOPT_URL, "https://data.oxylabs.io/v1/queries");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($params));
-curl_setopt($ch, CURLOPT_POST, 1);
-curl_setopt($ch, CURLOPT_USERPWD, "USERNAME" . ":" . "PASSWORD");
-
-
-$headers = array();
-$headers[] = "Content-Type: application/json";
-curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
-$result = curl_exec($ch);
-echo $result;
-
-if (curl_errno($ch)) {
-    echo 'Error:' . curl_error($ch);
+function call($method, $url, $headers, $body = null)
+{
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+    if ($body !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
+    }
+    $response = curl_exec($ch);
+    if (curl_errno($ch)) {
+        exit("Error: " . curl_error($ch));
+    }
+    curl_close($ch);
+    return json_decode($response, true);
 }
-curl_close($ch);
+
+// Submit the job.
+$job = call("POST", "$api/v1/async/scrape/chatgpt", $headers, $params);
+$jobId = $job["metadata"]["request_id"];
+
+// Poll until the job is no longer pending.
+do {
+    sleep(10);
+    $result = call("GET", "$api/v1/async/scrape/$jobId", $headers);
+} while ($result["state"] === "pending");
+
+// Print the ChatGPT answer as Markdown.
+echo $result["results"][0]["json"]["markdown_text"];
