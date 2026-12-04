@@ -201,14 +201,14 @@ The ChatGPT scraper returns the standard Web API envelope, with the parsed ChatG
 | `response_text` | Plain-text response from ChatGPT. | string |
 | `markdown_text` | ChatGPT response as Markdown. | string |
 | `markdown_json` | Structured JSON representation of the Markdown response. Each item contains `type`, `children`, and `raw`. | array |
-| * `citations` | Sources related to the answer, the images, products, and offers. Objects contain `url`, `title`, `text` (site name as shown by ChatGPT), `domain`, and `source`. | array |
+| * `citations` | Sources related to the answer, the images, products, and offers. Objects contain `url`, `title`, `text` (site name as shown by ChatGPT), `domain` (website without `www.`, e.g. `rtings.com`), and `source`. | array |
 | * `citations[].source` | Source type: `text` – cited in the answer, `search` – read during web search but not cited, `images` – page an image comes from, `shopping` – product card store, `offers` – product offer store. | string |
 | * `links` | Inline links in the answer: each link's `url` and `text`. | array |
 | * `images` | Images shown in the answer, including product images and photo galleries: `title`, `image_url`, `thumbnail_url`, `description` (the search phrase ChatGPT used to find the image), and `citations`. | array |
 | * `shopping_products` | Products ChatGPT recommends, as shown on the product cards in the answer: `title`, `url`, `price` (the product price as a number), `price_str` (the price as displayed), `currency`, `merchant`, `badge`, `description`, `rating`, `reviews_count`, `thumbnail`, `images`, `image_page_title`, `image_page_url`, `offers`, and `citations`. | array |
 | * `shopping_products[].offers` | Merchant offers for the product: `merchant`, `price`, `price_str`, `currency`, `url`, and `details` (availability and delivery details, as displayed). | array |
 | * `shopping_products[].citations` | Sources cited for the product: `source` (website or publication name), `title`, and `url`. | array |
-| * `ads` | Sponsored ads shown with the answer: `ad_type` (`product` when the ad shows a price, `text` otherwise), `heading`, `title`, `description`, `url`, `image_url`, and `advertiser_info`. Product ads add `price`, `price_str`, `currency`, and, when on sale, `price_strikethrough` and `price_strikethrough_str`. | array |
+| * `ads` | Sponsored ads shown with the answer: `ad_type` (`product` when the ad shows a price, `text` otherwise), `heading` (the short line ChatGPT shows above the ad), `title`, `description`, `url`, `image_url`, and `advertiser_info`. Product ads add `price`, `price_str`, `currency`, and, when on sale, `price_strikethrough` and `price_strikethrough_str`. | array |
 | * `ads[].advertiser_info` | Advertiser `name`, `url`, and logo: `image_data` (base64, when embedded) or `image_url` (when linked). | object |
 | `raw_response` | Raw streamed response from ChatGPT, one line per item. | array of strings |
 
