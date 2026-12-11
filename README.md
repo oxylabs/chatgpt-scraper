@@ -1,7 +1,7 @@
 # ChatGPT Scraper
 
 <!-- TODO (design): replace with the new "Web API for ChatGPT" banner once delivered. -->
-[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/chatgpt-scraper/refs/heads/main/6-ChatGPT-Scraper.png)](https://oxylabs.io/products/scraper-api/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877)
+[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/chatgpt-scraper/refs/heads/main/6-ChatGPT-Scraper.png)](https://oxylabs.io/products/web-api/scrape/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -11,7 +11,7 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-The [ChatGPT Scraper](https://oxylabs.io/products/scraper-api/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&groupid=877) by Oxylabs allows you to send prompts to ChatGPT and automatically collect both conversational responses and structured metadata. You can use the [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&groupid=877) with ChatGPT for SEO monitoring, AI response analysis, and brand presence tracking. It provides parsed, ready-to-use JSON output without the need to manage proxies and browsers, or avoid server-side defense systems.
+The [ChatGPT Scraper](https://oxylabs.io/products/web-api/scrape/serp/chatgpt?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&groupid=877) by Oxylabs allows you to send prompts to ChatGPT and automatically collect both conversational responses and structured metadata. You can use the [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=chatgpt-scraper&groupid=877) with ChatGPT for SEO monitoring, AI response analysis, and brand presence tracking. It provides parsed, ready-to-use JSON output without the need to manage proxies and browsers, or avoid server-side defense systems.
 
 ## How Oxylabs ChatGPT Scraper works
 
@@ -317,11 +317,17 @@ The [MCP server](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=githu
 
 ## Practical use cases
 
+
 This ChatGPT scraper API opens a wide range of opportunities for developers and data-focused teams who'd rather not run their own web scraping infrastructure.
 
-1. **Building AI training datasets:** Collect diverse, real-world conversational data at scale for training or fine-tuning Large Language Models (LLMs).
-2. **SEO & competitor analysis:** Monitor how competitors' brands and keywords are represented in AI-generated search results, and which websites ChatGPT cites for them.
-3. **Brand presence management:** Use brand monitoring to track your brand mentions and content rankings in ChatGPT answers and optimize your visibility strategies.
+| Use case | What ChatGPT contributes |
+| --- | --- |
+| Building AI training datasets | Diverse, real-world conversational data at scale, for training or fine-tuning LLMs |
+| SEO and competitor analysis | How competitors' brands and keywords are represented in AI-generated answers, and which sites are cited for them |
+| Brand presence management | Where a brand is mentioned and how its content ranks in ChatGPT answers |
+| Answer monitoring | How the response to the same prompt changes over time |
+| Citation research | Which domains ChatGPT draws on for a topic, as a measure of source authority |
+| Prompt testing at scale | The same prompt run across variations, to see which phrasing changes the answer |
 
 ## Why choose Oxylabs?
 
